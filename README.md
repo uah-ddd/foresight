@@ -67,27 +67,40 @@
 | 试验 | 结果 |
 |---|---|
 | 会不会主动介入 | 需求中都没有提到技能。三种加功能的需求共 7 次，全部自己用上；改名和改文字的 2 次都没有触发 |
-| 给子代理的推荐：银行流水月报 | 三个模块的任务书各自得到了相关的预见，例如还款不算支出、“支付宝”几乎每行都有所以不能用来归类。[其中一份原文](examples/task-lock.md) |
-| 给项目的推荐：[knowledge-lock](https://github.com/uah-ddd/knowledge-lock) | 三个方向，没有一条是套话。它从代码里找出“各自通过、合起来失败”的缺口，还直接指出项目的核心理念每项只试过一两次。[完整回答](examples/project.md) |
+| 给子代理的推荐：银行流水月报 | 三个模块的任务书各自得到了相关的预见，例如还款不算支出、“支付宝”几乎每行都有所以不能用来归类。 |
+| 给项目的推荐：[knowledge-lock](https://github.com/uah-ddd/knowledge-lock) | 三个方向，没有一条是套话。它从代码里找出“各自通过、合起来失败”的缺口，还直接指出项目的核心理念每项只试过一两次。 |
 
 ## 安装
 
-需要 Claude Code 和 Git。
+一条命令，装到你的所有项目（需要 Node.js 22.20+，以及 Claude Code）：
+
+```sh
+npx skills add uah-ddd/prompt-studio -g -a claude-code
+```
+
+- **只装到当前项目**：去掉 `-g`。
+- **更新**：`npx skills update foresight -g`
+- **卸载**：`npx skills remove foresight -g`
+
+不用 Node.js 时，直接用 Git（之后在该文件夹里 `git pull` 更新）：
 
 ```sh
 git clone https://github.com/uah-ddd/prompt-studio.git ~/.claude/skills/foresight
 ```
 
+装好后新开一个 Claude Code 会话，输入 `/foresight`，能看到它就说明安装成功。
+
 之后照常提需求就行，它会在该出现的时候出现。想知道项目的走向，直接问“接下来最值得做什么”，或输入 `/foresight`。
 
-| 文件 | 内容 |
-|---|---|
-| [SKILL.md](SKILL.md) | 全部方法，一份文件，没有脚本 |
-| [examples](examples) | 两份真实输出 |
+整个技能只有一份 [SKILL.md](SKILL.md)，没有脚本。
 
 ### 和知识锁一起用
 
-**预见决定什么重要，[知识锁](https://github.com/uah-ddd/knowledge-lock)负责把它做好。** 知识锁让子代理只看见自己的模块，于是任务书里写了什么就决定了一切；预见正好补上最难写的那部分。两者可以分开使用，装在一起时，预见会写进锁里。
+**预见决定什么重要，[知识锁](https://github.com/uah-ddd/knowledge-lock)负责把它做好。** 知识锁让子代理只看见自己的模块，于是任务书里写了什么就决定了一切；预见正好补上最难写的那部分。两者可以分开使用，装在一起时，预见会写进锁里：
+
+```sh
+npx skills add uah-ddd/knowledge-lock -g -a claude-code
+```
 
 ## 限制
 
@@ -96,10 +109,6 @@ git clone https://github.com/uah-ddd/prompt-studio.git ~/.claude/skills/foresigh
 - 任务中的预见来自模型的经验，可能过时或不适用，所以没有核实的会标明。
 - 查证项目走向要读不少资料，试验中一次约 1.4 至 1.7 美元。
 - 它给的是有依据的判断，不是对未来的保证。选哪条路，由你决定。
-
-## 以前的版本
-
-本仓库原来是 Prompt Studio：把代码库整理成知识图谱、用来组合提示词的网页工具。它保留在标签 [`web-app`](https://github.com/uah-ddd/prompt-studio/tree/web-app)。
 
 ## 许可证
 
