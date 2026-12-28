@@ -75,7 +75,7 @@
 一条命令，装到你的所有项目（需要 Node.js 22.20+，以及 Claude Code）：
 
 ```sh
-npx skills add uah-ddd/prompt-studio -g -a claude-code
+npx skills add uah-ddd/foresight -g -a claude-code
 ```
 
 - **只装到当前项目**：去掉 `-g`。
@@ -85,7 +85,7 @@ npx skills add uah-ddd/prompt-studio -g -a claude-code
 不用 Node.js 时，直接用 Git（之后在该文件夹里 `git pull` 更新）：
 
 ```sh
-git clone https://github.com/uah-ddd/prompt-studio.git ~/.claude/skills/foresight
+git clone https://github.com/uah-ddd/foresight.git ~/.claude/skills/foresight
 ```
 
 装好后新开一个 Claude Code 会话，输入 `/foresight`，能看到它就说明安装成功。
